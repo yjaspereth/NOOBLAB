@@ -1982,7 +1982,7 @@
     }
     .p-addon-list{
       list-style:none; display:flex; flex-direction:column; gap:4.5px;
-      padding-bottom:2px;
+      padding-bottom:8px;
     }
     .p-addon-list li{
       display:flex; align-items:flex-start; gap:7px;
@@ -3672,6 +3672,51 @@
     <a href="#" class="f-cta">Join the Lab ↗</a>
   </footer>
 
+  <!-- ═══ PROJECT ENQUIRY MODAL ═══ -->
+  <div id="inquiryModal" class="nl-modal" hidden aria-hidden="true">
+    <div class="nl-modal-backdrop" data-close-inquiry></div>
+    <div class="nl-modal-card" role="dialog" aria-modal="true" aria-labelledby="nlModalTitle">
+      <button type="button" class="nl-modal-close" data-close-inquiry aria-label="Close">✕</button>
+      <div class="nl-modal-eyebrow">Project Enquiry</div>
+      <h3 id="nlModalTitle" class="nl-modal-h">Review Your <span class="grn">Selected Plan</span></h3>
+      <p class="nl-modal-sub">Confirm your selected package details below and share your contact info. No payment is processed here.</p>
+
+      <div class="nl-summary-box" aria-live="polite">
+        <div class="nl-summary-row"><span>Selected Package</span><strong id="nlSumPkg">Starter</strong></div>
+        <div class="nl-summary-row"><span>Base Package Price</span><span id="nlSumBase">₹9,999</span></div>
+        <div class="nl-summary-row" id="nlSumBoostRow"><span>3-Month Growth Boost</span><span id="nlSumBoost">No (₹0)</span></div>
+        <div class="nl-summary-row nl-summary-total"><span>Total Project Price</span><span id="nlSumTotal">₹9,999</span></div>
+      </div>
+
+      <form id="nlInquiryForm" class="nl-form">
+        <input type="hidden" name="package_name" id="nlInPkg"/>
+        <input type="hidden" name="base_price" id="nlInBase"/>
+        <input type="hidden" name="growth_boost_selected" id="nlInBoostSelected"/>
+        <input type="hidden" name="addon_price" id="nlInAddonPrice"/>
+        <input type="hidden" name="total_price" id="nlInTotal"/>
+
+        <div class="nl-field">
+          <label for="nlName">Your Name *</label>
+          <input id="nlName" name="name" type="text" required placeholder="e.g. Rahul Sharma"/>
+        </div>
+        <div class="nl-field">
+          <label for="nlEmail">Email Address *</label>
+          <input id="nlEmail" name="email" type="email" required placeholder="you@company.com"/>
+        </div>
+        <div class="nl-field">
+          <label for="nlPhone">Phone / WhatsApp *</label>
+          <input id="nlPhone" name="phone" type="tel" required placeholder="+91 98XXXXXXXX"/>
+        </div>
+        <div class="nl-field">
+          <label for="nlNotes">Project Requirements (Optional)</label>
+          <textarea id="nlNotes" name="notes" rows="3" placeholder="Tell us about your business, pages, or goals..."></textarea>
+        </div>
+        <button type="submit" class="p-btn p-btn--dark" style="cursor:pointer;">Submit Enquiry to hello@nooblab.in ↗</button>
+        <div id="nlInquiryStatus" class="nl-form-status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
   <script>
     /* ── Scroll Reveal ── */
     const io = new IntersectionObserver(es => {
@@ -3910,51 +3955,6 @@
       });
     }
   </script>
-
-  <!-- ═══ PROJECT ENQUIRY MODAL ═══ -->
-  <div id="inquiryModal" class="nl-modal" hidden aria-hidden="true">
-    <div class="nl-modal-backdrop" data-close-inquiry></div>
-    <div class="nl-modal-card" role="dialog" aria-modal="true" aria-labelledby="nlModalTitle">
-      <button type="button" class="nl-modal-close" data-close-inquiry aria-label="Close">✕</button>
-      <div class="nl-modal-eyebrow">Project Enquiry</div>
-      <h3 id="nlModalTitle" class="nl-modal-h">Review Your <span class="grn">Selected Plan</span></h3>
-      <p class="nl-modal-sub">Confirm your selected package details below and share your contact info. No payment is processed here.</p>
-
-      <div class="nl-summary-box" aria-live="polite">
-        <div class="nl-summary-row"><span>Selected Package</span><strong id="nlSumPkg">Starter</strong></div>
-        <div class="nl-summary-row"><span>Base Package Price</span><span id="nlSumBase">₹9,999</span></div>
-        <div class="nl-summary-row" id="nlSumBoostRow"><span>3-Month Growth Boost</span><span id="nlSumBoost">No (₹0)</span></div>
-        <div class="nl-summary-row nl-summary-total"><span>Total Project Price</span><span id="nlSumTotal">₹9,999</span></div>
-      </div>
-
-      <form id="nlInquiryForm" class="nl-form">
-        <input type="hidden" name="package_name" id="nlInPkg"/>
-        <input type="hidden" name="base_price" id="nlInBase"/>
-        <input type="hidden" name="growth_boost_selected" id="nlInBoostSelected"/>
-        <input type="hidden" name="addon_price" id="nlInAddonPrice"/>
-        <input type="hidden" name="total_price" id="nlInTotal"/>
-
-        <div class="nl-field">
-          <label for="nlName">Your Name *</label>
-          <input id="nlName" name="name" type="text" required placeholder="e.g. Rahul Sharma"/>
-        </div>
-        <div class="nl-field">
-          <label for="nlEmail">Email Address *</label>
-          <input id="nlEmail" name="email" type="email" required placeholder="you@company.com"/>
-        </div>
-        <div class="nl-field">
-          <label for="nlPhone">Phone / WhatsApp *</label>
-          <input id="nlPhone" name="phone" type="tel" required placeholder="+91 98XXXXXXXX"/>
-        </div>
-        <div class="nl-field">
-          <label for="nlNotes">Project Requirements (Optional)</label>
-          <textarea id="nlNotes" name="notes" rows="3" placeholder="Tell us about your business, pages, or goals..."></textarea>
-        </div>
-        <button type="submit" class="p-btn p-btn--dark" style="cursor:pointer;">Submit Enquiry to hello@nooblab.in ↗</button>
-        <div id="nlInquiryStatus" class="nl-form-status" aria-live="polite"></div>
-      </form>
-    </div>
-  </div>
 
   <!-- ── Smooth Inertia Scrolling (Lenis) ── -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
