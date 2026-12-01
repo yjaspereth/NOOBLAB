@@ -523,10 +523,10 @@ get_header();
         <div>
           <div class="ab-eyebrow">My Journey</div>
           <div class="ab-timeline">
-            <div class="ab-t-item"><div class="ab-t-node">🎓</div><h4>Early Curiosity</h4><p>Bachpan se technology ko le kar curiosity thi — kaise cheezein kaam karti hain aur unhe solve kaise kiya ja sakta hai.</p></div>
-            <div class="ab-t-item"><div class="ab-t-node">₿</div><h4>2021 — Crypto Journey</h4><p>Crypto &amp; Blockchain me entry ki. 1,000+ projects ka deep analysis kiya, 500+ airdrops aur 50+ IDOs me participate kiya.</p></div>
-            <div class="ab-t-item"><div class="ab-t-node">&lt;/&gt;</div><h4>Experiment &amp; Build</h4><p>AI tools, automation, startups aur digital products par continuously experiment kiya. Websites &amp; apps banana genuinely pasand hai.</p></div>
-            <div class="ab-t-item"><div class="ab-t-node">🚀</div><h4>Today — NoobLab</h4><p>Ab NoobLab ke through clients ke liye digital solutions deliver karta hu, aur saath hi apne ideas — Chaiobar, MithilaKart, CAT Prep — par work aur experiments continue kar raha hu.</p></div>
+            <div class="ab-t-item"><div class="ab-t-node">🎓</div><h4>Early Curiosity</h4><p>Curious about technology from childhood — always eager to understand how things work and how real-world problems can be solved.</p></div>
+            <div class="ab-t-item"><div class="ab-t-node">₿</div><h4>2021 — Crypto Journey</h4><p>Entered the Crypto &amp; Blockchain space. Analysed 1,000+ projects in depth and participated in 500+ airdrops and 50+ IDOs.</p></div>
+            <div class="ab-t-item"><div class="ab-t-node">&lt;/&gt;</div><h4>Experiment &amp; Build</h4><p>Continuously experimented with AI tools, automation, startups, and digital products. Genuinely love designing and building websites &amp; apps.</p></div>
+            <div class="ab-t-item"><div class="ab-t-node">🚀</div><h4>Today — NoobLab</h4><p>Today, I deliver digital solutions for clients through NoobLab while continuing to build and experiment on my own ideas — Chaiobar, MithilaKart, and CAT Prep.</p></div>
           </div>
         </div>
 
