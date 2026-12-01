@@ -490,7 +490,7 @@ get_header();
           <div class="ab-portrait-stage">
             <div class="ab-blob" aria-hidden="true"></div>
             <div class="ab-portrait-wrap">
-              <img src="<?php echo esc_url( nooblab_asset_url( 'myself.png' ) ); ?>" alt="Shubham Jha — Founder of NoobLab"/>
+              <img src="<?php echo esc_url( nooblab_asset_url( 'founder-photo.jpg' ) ); ?>" alt="Shubham Jha — Founder of NoobLab"/>
             </div>
           </div>
           <div class="ab-notes" aria-hidden="true">
