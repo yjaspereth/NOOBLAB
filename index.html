@@ -2134,47 +2134,74 @@
     }
     .ab-btn-light:hover{ border-color:#3f850a; color:#3f850a; }
     .ab-hero-right{
-      position:relative; display:flex; align-items:center; justify-content:flex-end; gap:18px;
-      min-height:clamp(260px,21vw,320px);
+      position:relative; display:flex; align-items:center; justify-content:flex-end; gap:clamp(14px,1.5vw,24px);
+      min-height:clamp(270px,22vw,340px);
     }
     .ab-portrait-stage{
       position:relative;
-      width:clamp(240px,20vw,310px); height:clamp(250px,21vw,320px);
+      width:clamp(260px,22vw,345px); height:clamp(265px,22.5vw,350px);
       display:flex; align-items:flex-end; justify-content:center; flex-shrink:0;
     }
     .ab-blob{
-      position:absolute; inset:14% -4% 0 -6%;
-      background:radial-gradient(circle at 30% 30%, #98ea1c 0%, #57b10d 55%, #2b7a0b 100%);
-      border-radius:56% 44% 38% 62% / 58% 42% 58% 42%;
-      z-index:1; opacity:.92;
+      position:absolute; inset:16% 2% 5% 2%;
+      background:linear-gradient(135deg, #c1fa14 0%, #74d40a 55%, #48a707 100%);
+      border-radius:54% 46% 42% 58% / 48% 52% 48% 52%;
+      transform:rotate(-10deg);
+      z-index:1; opacity:.95;
+      box-shadow:0 16px 36px rgba(102,169,3,.22);
+    }
+    .ab-portrait-arrow{
+      position:absolute; top:14%; left:6%; width:38px; height:24px;
+      color:#2e8407; z-index:3; pointer-events:none;
     }
     .ab-portrait-wrap{
       position:relative; z-index:2;
       width:100%; height:100%;
       display:flex; align-items:flex-end; justify-content:center;
-      overflow:hidden;
     }
     .ab-portrait-wrap img{
-      width:100%; height:100%; object-fit:cover; object-position:center 24%;
-      -webkit-mask-image:radial-gradient(ellipse 74% 84% at 50% 45%, #000 54%, transparent 94%);
-      mask-image:radial-gradient(ellipse 74% 84% at 50% 45%, #000 54%, transparent 94%);
+      width:100%; height:100%; object-fit:contain; object-position:center bottom;
+      filter:drop-shadow(0 10px 22px rgba(10,35,10,.12));
     }
     .ab-notes{
       position:relative; z-index:3;
-      padding-bottom:10px;
-      display:flex; flex-direction:column; gap:9px;
-      font-family:'Caveat', cursive; font-size:clamp(18px,1.4vw,22px);
-      font-weight:700; color:#1b2418; line-height:1.1; white-space:nowrap;
+      padding-bottom:8px;
+      display:flex; flex-direction:column; align-items:flex-start; gap:10px;
+      white-space:nowrap;
       flex-shrink:0;
     }
-    .ab-note-item{ transform:rotate(-2deg); }
-    .ab-note-item:nth-child(even){ transform:rotate(1.5deg); }
-    .ab-note-pill{
-      display:inline-block; padding:3px 12px;
-      border:1.8px solid #59ad12; border-radius:999px;
-      background:rgba(255,255,255,.85); transform:rotate(-2deg);
+    .ab-role-pill{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:5px 15px 5px 5px;
+      background:#ffffff;
+      border:1px solid #e1ead6;
+      border-radius:999px;
+      font-family:var(--sans); font-size:13px; font-weight:700; color:#111a0e;
+      box-shadow:0 6px 16px rgba(15,45,10,.06);
+      transition:transform .2s ease, border-color .2s ease;
     }
-    .ab-note-arrow{ position:absolute; left:-34px; top:48%; width:34px; height:26px; color:#2b7a0b; }
+    .ab-role-pill:hover{ transform:translateX(3px); border-color:#8ed04a; }
+    .ab-role-ico{
+      width:28px; height:28px; border-radius:50%;
+      background:#3f850a; color:#ffffff;
+      display:inline-flex; align-items:center; justify-content:center;
+      flex-shrink:0;
+    }
+    .ab-note-pill{
+      position:relative;
+      display:inline-flex; align-items:center; justify-content:center;
+      margin-top:2px;
+      padding:8px 18px;
+      background:linear-gradient(135deg, #c1fa14 0%, #86df0d 100%);
+      border:1px solid #96e822;
+      border-radius:999px;
+      font-family:var(--sans); font-size:13.5px; font-weight:800; color:#0b2404;
+      box-shadow:0 8px 20px rgba(114,209,9,.28);
+    }
+    .ab-note-sparkles{
+      position:absolute; right:-18px; top:-6px; width:16px; height:24px;
+      color:#2e8407; pointer-events:none;
+    }
     .ab-stats{
       position:relative; z-index:5;
       margin-top:-16px; margin-bottom:clamp(26px,2.4vw,38px);
@@ -3490,20 +3517,35 @@
         <div class="ab-hero-right">
           <div class="ab-portrait-stage">
             <div class="ab-blob" aria-hidden="true"></div>
+            <svg class="ab-portrait-arrow" viewBox="0 0 42 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7 C14 7, 24 10, 36 16"/>
+              <path d="M29 9 L37 16 L28 20"/>
+            </svg>
             <div class="ab-portrait-wrap">
               <img src="founder-nooblab.webp" alt="Shubham Jha — Founder of NoobLab" loading="lazy" decoding="async"/>
             </div>
           </div>
           <div class="ab-notes" aria-hidden="true">
-            <svg class="ab-note-arrow" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M44 4 C28 6, 16 14, 6 28"/>
-              <path d="M4 18 L6 29 L16 26"/>
-            </svg>
-            <span class="ab-note-item">Tech Explorer</span>
-            <span class="ab-note-item">Crypto Researcher</span>
-            <span class="ab-note-item">Product Builder</span>
-            <span class="ab-note-item">Experimenter</span>
-            <span class="ab-note-pill">Still a Noob :)</span>
+            <span class="ab-role-pill">
+              <span class="ab-role-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+              Tech Explorer
+            </span>
+            <span class="ab-role-pill">
+              <span class="ab-role-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+              Crypto Researcher
+            </span>
+            <span class="ab-role-pill">
+              <span class="ab-role-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg></span>
+              Product Builder
+            </span>
+            <span class="ab-role-pill">
+              <span class="ab-role-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L5.1 17.7A2 2 0 0 0 6.8 20.5h10.4a2 2 0 0 0 1.7-2.8L14 9.5V3"/><path d="M7.5 14h9"/></svg></span>
+              Experimenter
+            </span>
+            <span class="ab-note-pill">
+              Still a Noob :)
+              <svg class="ab-note-sparkles" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6 L10 3"/><path d="M5 12 L13 11"/><path d="M4 18 L11 20"/></svg>
+            </span>
           </div>
         </div>
       </div>
