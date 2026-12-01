@@ -1901,6 +1901,183 @@
       font-size:13px; line-height:1.5; color:#2d3a2a;
     }
 
+    /* ── 3-Month Growth Boost Add-on Toggle & Breakdown ── */
+    .p-addon{
+      margin-bottom:12px;
+      padding:10px 12px;
+      border-radius:12px;
+      background:rgba(102,169,3,.06);
+      border:1px solid #d7e7c5;
+      transition:border-color .25s ease, background .25s ease;
+    }
+    .p-addon.is-on{
+      background:rgba(102,169,3,.11);
+      border-color:#74c229;
+    }
+    .p-card--featured .p-addon{
+      background:rgba(255,255,255,.08);
+      border-color:rgba(181,245,5,.28);
+    }
+    .p-card--featured .p-addon.is-on{
+      background:rgba(181,245,5,.14);
+      border-color:rgba(181,245,5,.65);
+    }
+    .p-addon-head{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      cursor:pointer; user-select:none;
+    }
+    .p-addon-meta{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+    .p-addon-title{
+      font-size:12.2px; font-weight:700; color:#0d2807; line-height:1.25;
+    }
+    .p-card--featured .p-addon-title{ color:#ffffff; }
+    .p-addon-price{
+      font-size:11.5px; font-weight:700; color:#347a07;
+    }
+    .p-card--featured .p-addon-price{ color:#b5f505; }
+
+    /* Accessible ON/OFF Switch */
+    .p-switch{
+      position:relative; width:42px; height:24px; flex-shrink:0;
+      display:inline-flex; align-items:center;
+    }
+    .p-switch input{
+      position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer; z-index:2;
+    }
+    .p-switch-track{
+      width:100%; height:100%; border-radius:999px;
+      background:#cfd8c4; transition:background .22s ease;
+      position:relative; display:block;
+    }
+    .p-card--featured .p-switch-track{ background:rgba(255,255,255,.26); }
+    .p-switch-track::after{
+      content:''; position:absolute; top:3px; left:3px;
+      width:18px; height:18px; border-radius:50%;
+      background:#ffffff; box-shadow:0 2px 5px rgba(0,0,0,.18);
+      transition:transform .22s cubic-bezier(.22,1,.36,1);
+    }
+    .p-switch input:checked + .p-switch-track{ background:#3f850a; }
+    .p-card--featured .p-switch input:checked + .p-switch-track{ background:#b5f505; }
+    .p-card--featured .p-switch input:checked + .p-switch-track::after{ background:#062f16; }
+    .p-switch input:checked + .p-switch-track::after{ transform:translateX(18px); }
+    .p-switch input:focus-visible + .p-switch-track{
+      outline:2px solid #498207; outline-offset:2px;
+    }
+
+    /* Smooth Expandable Drawer */
+    .p-addon-drawer{
+      display:grid; grid-template-rows:0fr;
+      transition:grid-template-rows .3s cubic-bezier(.22,1,.36,1);
+    }
+    .p-addon.is-on .p-addon-drawer{ grid-template-rows:1fr; }
+    .p-addon-drawer-inner{ overflow:hidden; }
+    .p-addon-badge{
+      display:inline-block; margin-top:10px; margin-bottom:7px;
+      padding:3px 9px; border-radius:999px;
+      background:#e2f5c4; color:#184a06;
+      font-size:10.5px; font-weight:700; letter-spacing:.01em;
+    }
+    .p-card--featured .p-addon-badge{
+      background:rgba(181,245,5,.2); color:#d8ff66;
+    }
+    .p-addon-list{
+      list-style:none; display:flex; flex-direction:column; gap:4.5px;
+      padding-bottom:2px;
+    }
+    .p-addon-list li{
+      display:flex; align-items:flex-start; gap:7px;
+      font-size:11.5px; line-height:1.35; color:#1e291b;
+    }
+    .p-card--featured .p-addon-list li{ color:rgba(255,255,255,.92); }
+    .p-addon-list li::before{
+      content:''; width:5px; height:5px; border-radius:50%;
+      background:#3f850a; margin-top:5px; flex-shrink:0;
+    }
+    .p-card--featured .p-addon-list li::before{ background:#b5f505; }
+
+    /* Dynamic Pricing Breakdown */
+    .p-breakdown{
+      margin-bottom:12px; padding:9px 11px;
+      border-radius:10px;
+      background:#f5faee; border:1px solid #e1ebd4;
+      display:flex; flex-direction:column; gap:4px;
+      font-size:11.8px; color:#2b3828;
+    }
+    .p-card--featured .p-breakdown{
+      background:rgba(0,0,0,.18); border-color:rgba(255,255,255,.14);
+      color:rgba(255,255,255,.88);
+    }
+    .p-bd-row{ display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .p-bd-addon[hidden]{ display:none; }
+    .p-bd-total{
+      padding-top:5px; margin-top:2px;
+      border-top:1px dashed #cfdcb9;
+      font-weight:800; font-size:12.5px; color:#062f16;
+    }
+    .p-card--featured .p-bd-total{
+      border-top-color:rgba(255,255,255,.2); color:#b5f505;
+    }
+
+    /* ── Project Enquiry Modal ── */
+    .nl-modal[hidden]{ display:none; }
+    .nl-modal{
+      position:fixed; inset:0; z-index:9999;
+      display:flex; align-items:center; justify-content:center;
+      padding:20px;
+    }
+    .nl-modal-backdrop{
+      position:absolute; inset:0;
+      background:rgba(6,26,3,.56); backdrop-filter:blur(4px);
+    }
+    .nl-modal-card{
+      position:relative; z-index:2;
+      width:100%; max-width:500px; max-height:90vh; overflow-y:auto;
+      background:#fcfdf9; border:1px solid #d5e5c5;
+      border-radius:20px; padding:26px 26px 24px;
+      box-shadow:0 24px 60px rgba(6,47,22,.28);
+    }
+    .nl-modal-close{
+      position:absolute; top:16px; right:16px;
+      width:32px; height:32px; border-radius:50%;
+      border:1px solid #d8e3cd; background:#ffffff; color:#111;
+      font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    }
+    .nl-modal-close:hover{ background:#062f16; color:#ffffff; border-color:#062f16; }
+    .nl-modal-eyebrow{
+      font-size:11px; font-weight:700; letter-spacing:.08em;
+      text-transform:uppercase; color:#3f850a; margin-bottom:4px;
+    }
+    .nl-modal-h{
+      font-size:24px; font-weight:800; letter-spacing:-0.02em; color:#050505; margin-bottom:6px;
+    }
+    .nl-modal-h .grn{ color:#3f850a; }
+    .nl-modal-sub{ font-size:13px; color:#3a4636; line-height:1.45; margin-bottom:14px; }
+    .nl-summary-box{
+      background:#f2f8ea; border:1px solid #cfe3b8; border-radius:12px;
+      padding:12px 14px; margin-bottom:16px;
+      display:flex; flex-direction:column; gap:5px; font-size:12.5px; color:#182615;
+    }
+    .nl-summary-row{ display:flex; justify-content:space-between; gap:10px; }
+    .nl-summary-total{
+      margin-top:4px; padding-top:6px; border-top:1px dashed #b9d39d;
+      font-weight:800; font-size:13.5px; color:#062f16;
+    }
+    .nl-form{ display:flex; flex-direction:column; gap:11px; }
+    .nl-field{ display:flex; flex-direction:column; gap:4px; }
+    .nl-field label{ font-size:12px; font-weight:700; color:#1b2818; }
+    .nl-field input, .nl-field textarea{
+      width:100%; padding:10px 12px; border-radius:10px;
+      border:1px solid #d3dec8; background:#ffffff;
+      font-family:var(--sans); font-size:13.5px; color:#111111;
+    }
+    .nl-field input:focus, .nl-field textarea:focus{
+      outline:none; border-color:#3f850a; box-shadow:0 0 0 3px rgba(73,130,7,.12);
+    }
+    .nl-form-status{
+      font-size:12.5px; line-height:1.45; color:#1b5207; font-weight:600;
+      margin-top:4px;
+    }
+
     /* ════════════════════════════════
        ABOUT NOOBLAB (#about)
     ════════════════════════════════ */
@@ -3042,7 +3219,7 @@
       <div class="pricing-grid" id="pricingGrid">
 
         <!-- 1. Starter -->
-        <article class="p-card" data-ptype="package">
+        <article class="p-card" data-ptype="package" data-pkg="Starter" data-base="9999">
           <div class="p-card-head">
             <div class="p-head-left">
               <div class="p-ico">
@@ -3054,117 +3231,232 @@
               </div>
             </div>
           </div>
+          <p class="p-desc">Best for small businesses establishing their online presence.</p>
           <div class="p-price-row">
-            <span class="p-price">₹19,999</span>
+            <span class="p-price" data-total-display>₹9,999</span>
             <span class="p-unit">/project</span>
           </div>
           <ul class="p-list">
-            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Website <span class="p-inline-pill">Web or Mobile Version</span></span></li>
-            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Up to 5 pages</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Business website development</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Up to 5–6 pages</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Custom website design</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Fully mobile-responsive layout</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Basic SEO setup</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>WhatsApp integration</span></li>
             <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Contact form integration</span></li>
-            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>5 blog posts (SEO-friendly)</span></li>
-            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>3 months support</span></li>
-            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Any changes &amp; updates during support</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>1-year web hosting</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>1 business email account</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>SSL security</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>1-year technical support</span></li>
           </ul>
-          <a href="#work" class="p-btn">Get Started <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+          <div class="p-addon">
+            <label class="p-addon-head">
+              <span class="p-addon-meta">
+                <span class="p-addon-title">Add 3-Month Growth Boost</span>
+                <span class="p-addon-price">+ ₹8,000</span>
+              </span>
+              <span class="p-switch">
+                <input type="checkbox" class="p-boost-toggle" aria-label="Add 3-Month Growth Boost to Starter"/>
+                <span class="p-switch-track"></span>
+              </span>
+            </label>
+            <div class="p-addon-drawer" aria-hidden="true">
+              <div class="p-addon-drawer-inner">
+                <span class="p-addon-badge">24 Blogs · 3 Months · Social Media Management</span>
+                <ul class="p-addon-list">
+                  <li>2 SEO-optimised blog posts every week</li>
+                  <li>Blog content writing</li>
+                  <li>SEO optimisation of every blog</li>
+                  <li>Blog publishing on the website</li>
+                  <li>3 months of social media account management</li>
+                  <li>Social media content scheduling and publishing</li>
+                  <li>Monthly performance report</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="p-breakdown">
+            <div class="p-bd-row"><span>Website Package</span><span>₹9,999</span></div>
+            <div class="p-bd-row p-bd-addon" hidden><span>Growth Boost</span><span>₹8,000</span></div>
+            <div class="p-bd-row p-bd-total"><span>Total Project Price</span><span data-bd-total>₹9,999</span></div>
+          </div>
+          <button type="button" class="p-btn js-open-enquiry">Get Started <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></button>
         </article>
 
-        <!-- 2. Growth (Featured Emerald Green) -->
-        <article class="p-card p-card--featured" data-ptype="package">
+        <!-- 2. Standard (Featured Emerald Green) -->
+        <article class="p-card p-card--featured" data-ptype="package" data-pkg="Standard" data-base="19999">
           <div class="p-card-head">
             <div class="p-head-left">
               <div class="p-ico">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="13" width="4" height="8" rx="1"/><rect x="10" y="9" width="4" height="12" rx="1"/><rect x="17" y="4" width="4" height="17" rx="1"/></svg>
               </div>
               <div>
-                <h3 class="p-name">Growth</h3>
-                <div class="p-subname">Business Growth Package</div>
+                <h3 class="p-name">Standard</h3>
+                <div class="p-subname">Custom Website Package</div>
               </div>
             </div>
             <span class="p-pill">★ Popular</span>
           </div>
+          <p class="p-desc">Best for growing businesses that need a more complete digital presence.</p>
           <div class="p-price-row">
-            <span class="p-price">₹49,999</span>
+            <span class="p-price" data-total-display>₹19,999</span>
             <span class="p-unit">/project</span>
           </div>
           <ul class="p-list">
-            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Custom website (tailored to your business)</span></li>
-            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Custom UI/UX design</span></li>
-            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Basic SEO setup &amp; optimization</span></li>
-            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Setup all blog platform (on your website)</span></li>
-            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>1 blog per week for 6 months (SEO-based keywords for your company)</span></li>
-            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>6 months support</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Everything in Starter, plus:</b></span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>15–18 website pages</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Fully custom UI/UX design (no ready-made templates)</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Desktop and mobile website experience</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Blog / News section</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Social media integration</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Google Analytics 4 setup</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Booking / Appointment enquiry form</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Google Reviews integration and display</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Enhanced on-page SEO</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>SSL security</span></li>
           </ul>
-          <a href="#work" class="p-btn">Get Started <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+          <div class="p-addon">
+            <label class="p-addon-head">
+              <span class="p-addon-meta">
+                <span class="p-addon-title">Add 3-Month Growth Boost</span>
+                <span class="p-addon-price">+ ₹8,000</span>
+              </span>
+              <span class="p-switch">
+                <input type="checkbox" class="p-boost-toggle" aria-label="Add 3-Month Growth Boost to Standard"/>
+                <span class="p-switch-track"></span>
+              </span>
+            </label>
+            <div class="p-addon-drawer" aria-hidden="true">
+              <div class="p-addon-drawer-inner">
+                <span class="p-addon-badge">24 Blogs · 3 Months · Social Media Management</span>
+                <ul class="p-addon-list">
+                  <li>2 SEO-optimised blog posts every week</li>
+                  <li>Blog content writing</li>
+                  <li>SEO optimisation of every blog</li>
+                  <li>Blog publishing on the website</li>
+                  <li>3 months of social media account management</li>
+                  <li>Social media content scheduling and publishing</li>
+                  <li>Monthly performance report</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="p-breakdown">
+            <div class="p-bd-row"><span>Website Package</span><span>₹19,999</span></div>
+            <div class="p-bd-row p-bd-addon" hidden><span>Growth Boost</span><span>₹8,000</span></div>
+            <div class="p-bd-row p-bd-total"><span>Total Project Price</span><span data-bd-total>₹19,999</span></div>
+          </div>
+          <button type="button" class="p-btn js-open-enquiry">Get Started <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></button>
         </article>
 
-        <!-- 3. Pro -->
-        <article class="p-card" data-ptype="package">
+        <!-- 3. Premium -->
+        <article class="p-card" data-ptype="package" data-pkg="Premium" data-base="24999">
           <div class="p-card-head">
             <div class="p-head-left">
               <div class="p-ico">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
               </div>
               <div>
-                <h3 class="p-name">Pro</h3>
-                <div class="p-subname">Complete Digital Growth</div>
+                <h3 class="p-name">Premium</h3>
+                <div class="p-subname">Complete Business Website</div>
               </div>
             </div>
           </div>
+          <p class="p-desc">Best for businesses that need more control and advanced website features.</p>
           <div class="p-price-row">
-            <span class="p-price">₹99,999</span>
+            <span class="p-price" data-total-display>₹24,999</span>
             <span class="p-unit">/project</span>
           </div>
           <ul class="p-list">
-            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Website + Mobile Version</b> (both)</span></li>
-            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Advanced</b> UI/UX design</span></li>
-            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Full <b>integrations</b> (forms, payment, tools, etc.)</span></li>
-            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Complete SEO (on-page, off-page, technical)</span></li>
-            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Google ranking improvement</b> (targeted)</span></li>
-            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Social media management</span></li>
-            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Basic digital marketing (campaigns &amp; growth)</span></li>
-            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>3 blog posts per week during support</b></span></li>
-            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>8 months support</b></span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Everything in Standard, plus:</b></span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>1-year domain registration</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>1-year hosting</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>On-page SEO optimisation</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Initial off-page SEO activities</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Website Admin Panel / CMS</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Manage website content through the admin panel</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Publish and manage blogs</span></li>
+            <li><svg class="p-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Manage website enquiries</span></li>
           </ul>
-          <a href="#work" class="p-btn">Get Started <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+          <div class="p-addon">
+            <label class="p-addon-head">
+              <span class="p-addon-meta">
+                <span class="p-addon-title">Add 3-Month Growth Boost</span>
+                <span class="p-addon-price">+ ₹8,000</span>
+              </span>
+              <span class="p-switch">
+                <input type="checkbox" class="p-boost-toggle" aria-label="Add 3-Month Growth Boost to Premium"/>
+                <span class="p-switch-track"></span>
+              </span>
+            </label>
+            <div class="p-addon-drawer" aria-hidden="true">
+              <div class="p-addon-drawer-inner">
+                <span class="p-addon-badge">24 Blogs · 3 Months · Social Media Management</span>
+                <ul class="p-addon-list">
+                  <li>2 SEO-optimised blog posts every week</li>
+                  <li>Blog content writing</li>
+                  <li>SEO optimisation of every blog</li>
+                  <li>Blog publishing on the website</li>
+                  <li>3 months of social media account management</li>
+                  <li>Social media content scheduling and publishing</li>
+                  <li>Monthly performance report</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="p-breakdown">
+            <div class="p-bd-row"><span>Website Package</span><span>₹24,999</span></div>
+            <div class="p-bd-row p-bd-addon" hidden><span>Growth Boost</span><span>₹8,000</span></div>
+            <div class="p-bd-row p-bd-total"><span>Total Project Price</span><span data-bd-total>₹24,999</span></div>
+          </div>
+          <button type="button" class="p-btn js-open-enquiry">Get Started <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></button>
         </article>
 
         <!-- 4. Custom Project -->
-        <article class="p-card p-card--custom" id="customProjectCard" data-ptype="custom">
+        <article class="p-card p-card--custom" id="customProjectCard" data-ptype="custom" data-pkg="Custom Project" data-base="custom">
           <div class="p-ico">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
           </div>
           <h3 class="p-name">Custom Project</h3>
-          <p class="p-custom-desc">Need something different? Let’s build a solution as per your requirements.</p>
+          <div class="p-subname">Tailored Digital Solutions</div>
+          <p class="p-custom-desc">Need something beyond our packages? Let’s build a solution around your business requirements.</p>
           <ul class="p-custom-list">
             <li>
               <span class="p-custom-ico" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
-              <span>Fully customised solution</span>
+              <span>Fully customised website or application</span>
             </li>
             <li>
               <span class="p-custom-ico" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span>
-              <span>Flexible features &amp; integrations</span>
+              <span>Advanced features and integrations</span>
+            </li>
+            <li>
+              <span class="p-custom-ico" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span>
+              <span>Custom UI/UX</span>
+            </li>
+            <li>
+              <span class="p-custom-ico" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg></span>
+              <span>Flexible project scope</span>
             </li>
             <li>
               <span class="p-custom-ico" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
-              <span>Timeline &amp; budget as per your needs</span>
+              <span>Timeline and pricing based on requirements</span>
             </li>
           </ul>
-          <a href="#work" class="p-btn p-btn--dark">Get a Custom Quote <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+          <button type="button" class="p-btn p-btn--dark js-open-enquiry">Get a Custom Quote <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></button>
         </article>
 
       </div>
 
-      <!-- Bottom Additional Cost Disclaimer Bar -->
+      <!-- Bottom Scope & Renewal Terms Bar -->
       <div class="pricing-note-bar">
         <div class="pricing-note-left">
           <div class="pricing-note-ico" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
           </div>
-          <div class="pricing-note-title">Additional Cost<br/>(Not Included)</div>
+          <div class="pricing-note-title">Scope &amp; Terms<br/>(Transparency)</div>
         </div>
         <div class="pricing-note-div" aria-hidden="true"></div>
-        <p class="pricing-note-text">Backend development, hosting, domain, third-party services (e.g., payment, SMS, email, etc.) are not included in the above packages and will be charged separately as per your requirement.</p>
+        <p class="pricing-note-text">Hosting and domain renewals after the included first year are chargeable. Third-party paid services, email subscriptions, APIs and external integrations may carry additional costs. Technical support covers maintenance, not unlimited new features or redesigns. Custom web applications are scoped under Custom Project. Off-page SEO does not guarantee rankings, Google Reviews covers genuine review display only, and social media platforms &amp; monthly content quantities are defined before project kickoff.</p>
       </div>
 
     </div>
@@ -3497,7 +3789,171 @@
         }
       });
     });
+
+    /* ── Independent Growth Boost Toggles & Dynamic Price Calculation ── */
+    const BOOST_PRICE = 8000;
+    const formatINR = n => '₹' + Number(n).toLocaleString('en-IN');
+
+    document.querySelectorAll('.p-card[data-ptype="package"]').forEach(card => {
+      const toggle = card.querySelector('.p-boost-toggle');
+      const addonBox = card.querySelector('.p-addon');
+      const drawer = card.querySelector('.p-addon-drawer');
+      const totalEl = card.querySelector('[data-total-display]');
+      const bdTotalEl = card.querySelector('[data-bd-total]');
+      const bdAddonRow = card.querySelector('.p-bd-addon');
+      const base = Number(card.dataset.base || 0);
+
+      if (!toggle) return;
+      const syncCardPrice = () => {
+        const on = toggle.checked;
+        const total = base + (on ? BOOST_PRICE : 0);
+        if (addonBox) addonBox.classList.toggle('is-on', on);
+        if (drawer) drawer.setAttribute('aria-hidden', String(!on));
+        if (totalEl) totalEl.textContent = formatINR(total);
+        if (bdTotalEl) bdTotalEl.textContent = formatINR(total);
+        if (bdAddonRow) bdAddonRow.hidden = !on;
+      };
+      toggle.addEventListener('change', syncCardPrice);
+      syncCardPrice();
+    });
+
+    /* ── Project Enquiry Modal Integration ── */
+    const modal = document.getElementById('inquiryModal');
+    const form = document.getElementById('nlInquiryForm');
+    const statusEl = document.getElementById('nlInquiryStatus');
+    const sumPkg = document.getElementById('nlSumPkg');
+    const sumBase = document.getElementById('nlSumBase');
+    const sumBoostRow = document.getElementById('nlSumBoostRow');
+    const sumBoost = document.getElementById('nlSumBoost');
+    const sumTotal = document.getElementById('nlSumTotal');
+
+    const inPkg = document.getElementById('nlInPkg');
+    const inBase = document.getElementById('nlInBase');
+    const inBoostSelected = document.getElementById('nlInBoostSelected');
+    const inAddonPrice = document.getElementById('nlInAddonPrice');
+    const inTotal = document.getElementById('nlInTotal');
+
+    const openModalWithCard = card => {
+      if (!modal || !card) return;
+      const pkgName = card.dataset.pkg || 'Custom Project';
+      const isCustom = card.dataset.base === 'custom';
+      const base = isCustom ? 0 : Number(card.dataset.base || 0);
+      const toggle = card.querySelector('.p-boost-toggle');
+      const boostOn = !isCustom && Boolean(toggle && toggle.checked);
+      const addonPrice = boostOn ? BOOST_PRICE : 0;
+      const total = isCustom ? 0 : base + addonPrice;
+
+      if (sumPkg) sumPkg.textContent = pkgName;
+      if (sumBase) sumBase.textContent = isCustom ? 'Custom Quote' : formatINR(base);
+      if (sumBoostRow) sumBoostRow.hidden = isCustom;
+      if (sumBoost) sumBoost.textContent = boostOn ? `Yes (+ ${formatINR(addonPrice)})` : 'No (₹0)';
+      if (sumTotal) sumTotal.textContent = isCustom ? 'Based on requirements' : formatINR(total);
+
+      if (inPkg) inPkg.value = pkgName;
+      if (inBase) inBase.value = isCustom ? 'Custom Quote' : formatINR(base);
+      if (inBoostSelected) inBoostSelected.value = boostOn ? 'Yes' : 'No';
+      if (inAddonPrice) inAddonPrice.value = isCustom ? 'N/A' : formatINR(addonPrice);
+      if (inTotal) inTotal.value = isCustom ? 'Custom Quote' : formatINR(total);
+
+      if (statusEl) statusEl.textContent = '';
+      modal.hidden = false;
+      modal.setAttribute('aria-hidden', 'false');
+    };
+
+    document.querySelectorAll('.js-open-enquiry').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openModalWithCard(btn.closest('.p-card'));
+      });
+    });
+
+    if (modal) {
+      modal.querySelectorAll('[data-close-inquiry]').forEach(el => {
+        el.addEventListener('click', () => {
+          modal.hidden = true;
+          modal.setAttribute('aria-hidden', 'true');
+        });
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !modal.hidden) {
+          modal.hidden = true;
+          modal.setAttribute('aria-hidden', 'true');
+        }
+      });
+    }
+
+    if (form) {
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = (form.querySelector('[name="name"]')?.value || '').trim();
+        const email = (form.querySelector('[name="email"]')?.value || '').trim();
+        const phone = (form.querySelector('[name="phone"]')?.value || '').trim();
+        const notes = (form.querySelector('[name="notes"]')?.value || '').trim();
+        const pkg = inPkg?.value || '';
+        const base = inBase?.value || '';
+        const boost = inBoostSelected?.value || 'No';
+        const addon = inAddonPrice?.value || '₹0';
+        const total = inTotal?.value || '';
+
+        const subject = encodeURIComponent(`NOOBLAB Project Enquiry — ${pkg} (${total})`);
+        const body = encodeURIComponent(
+          `Name: ${name}\nEmail: ${email}\nPhone / WhatsApp: ${phone}\n\n` +
+          `Selected Package: ${pkg}\nBase Package Price: ${base}\n` +
+          `3-Month Growth Boost Selected: ${boost}\nAdd-on Price: ${addon}\n` +
+          `Final Total Price: ${total}\n\nProject Details:\n${notes || 'N/A'}`
+        );
+
+        if (statusEl) {
+          statusEl.textContent = `Enquiry prepared for ${pkg} (${total}). Opening your email app to send to hello@nooblab.in...`;
+        }
+        window.location.href = `mailto:hello@nooblab.in?subject=${subject}&body=${body}`;
+      });
+    }
   </script>
+
+  <!-- ═══ PROJECT ENQUIRY MODAL ═══ -->
+  <div id="inquiryModal" class="nl-modal" hidden aria-hidden="true">
+    <div class="nl-modal-backdrop" data-close-inquiry></div>
+    <div class="nl-modal-card" role="dialog" aria-modal="true" aria-labelledby="nlModalTitle">
+      <button type="button" class="nl-modal-close" data-close-inquiry aria-label="Close">✕</button>
+      <div class="nl-modal-eyebrow">Project Enquiry</div>
+      <h3 id="nlModalTitle" class="nl-modal-h">Review Your <span class="grn">Selected Plan</span></h3>
+      <p class="nl-modal-sub">Confirm your selected package details below and share your contact info. No payment is processed here.</p>
+
+      <div class="nl-summary-box" aria-live="polite">
+        <div class="nl-summary-row"><span>Selected Package</span><strong id="nlSumPkg">Starter</strong></div>
+        <div class="nl-summary-row"><span>Base Package Price</span><span id="nlSumBase">₹9,999</span></div>
+        <div class="nl-summary-row" id="nlSumBoostRow"><span>3-Month Growth Boost</span><span id="nlSumBoost">No (₹0)</span></div>
+        <div class="nl-summary-row nl-summary-total"><span>Total Project Price</span><span id="nlSumTotal">₹9,999</span></div>
+      </div>
+
+      <form id="nlInquiryForm" class="nl-form">
+        <input type="hidden" name="package_name" id="nlInPkg"/>
+        <input type="hidden" name="base_price" id="nlInBase"/>
+        <input type="hidden" name="growth_boost_selected" id="nlInBoostSelected"/>
+        <input type="hidden" name="addon_price" id="nlInAddonPrice"/>
+        <input type="hidden" name="total_price" id="nlInTotal"/>
+
+        <div class="nl-field">
+          <label for="nlName">Your Name *</label>
+          <input id="nlName" name="name" type="text" required placeholder="e.g. Rahul Sharma"/>
+        </div>
+        <div class="nl-field">
+          <label for="nlEmail">Email Address *</label>
+          <input id="nlEmail" name="email" type="email" required placeholder="you@company.com"/>
+        </div>
+        <div class="nl-field">
+          <label for="nlPhone">Phone / WhatsApp *</label>
+          <input id="nlPhone" name="phone" type="tel" required placeholder="+91 98XXXXXXXX"/>
+        </div>
+        <div class="nl-field">
+          <label for="nlNotes">Project Requirements (Optional)</label>
+          <textarea id="nlNotes" name="notes" rows="3" placeholder="Tell us about your business, pages, or goals..."></textarea>
+        </div>
+        <button type="submit" class="p-btn p-btn--dark" style="cursor:pointer;">Submit Enquiry to hello@nooblab.in ↗</button>
+        <div id="nlInquiryStatus" class="nl-form-status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
 
   <!-- ── Smooth Inertia Scrolling (Lenis) ── -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
