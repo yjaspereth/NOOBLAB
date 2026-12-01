@@ -517,7 +517,7 @@ get_header();
           <div class="ab-eyebrow">The Founder</div>
           <h3 class="ab-founder-h">Shubham <span class="grn">Jha</span></h3>
           <div class="ab-founder-role">Founder &amp; Builder, NoobLab</div>
-          <p class="ab-founder-bio">I’m a curious mind from Sarisab, Benipatti (Bihar). I explore technology, crypto, AI, startups and digital products. I enjoy building websites and applications, solving real problems and turning ideas into useful products for people and businesses.</p>
+          <p class="ab-founder-bio">I’m a curious mind from Patna, Bihar. I explore technology, crypto, AI, startups and digital products. I enjoy building websites and applications, solving real problems and turning ideas into useful products for people and businesses.</p>
         </div>
 
         <div>
