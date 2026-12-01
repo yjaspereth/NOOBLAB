@@ -95,28 +95,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ── Hero Typewriter Effect ── */
-  const typeEl = document.getElementById('heroTypeText');
-  if (typeEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const phrases = ['Grow Businesses.', 'Scale Brands.', 'Drive Real Impact.'];
-    let pIdx = 0, cIdx = phrases[0].length, deleting = false;
-    function tick() {
-      const word = phrases[pIdx];
-      if (!deleting) {
-        cIdx++;
-        typeEl.textContent = word.slice(0, cIdx);
-        if (cIdx === word.length) { deleting = true; setTimeout(tick, 1900); return; }
-        setTimeout(tick, 75);
-      } else {
-        cIdx--;
-        typeEl.textContent = word.slice(0, cIdx);
-        if (cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; setTimeout(tick, 320); return; }
-        setTimeout(tick, 42);
-      }
-    }
-    setTimeout(() => { deleting = true; tick(); }, 2200);
-  }
-
   /* ── Pricing Mode Toggle ── */
   const ptBtns = document.querySelectorAll('.pt-btn');
   const customCard = document.getElementById('customProjectCard');

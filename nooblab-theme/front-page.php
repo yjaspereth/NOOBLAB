@@ -23,27 +23,27 @@ get_header();
 
     <div class="hero-left">
       <div class="hero-badge">
-        <svg width="24" height="10" viewBox="0 0 24 10" fill="none">
+        <svg width="24" height="10" viewBox="0 0 24 10" fill="none" style="flex-shrink:0;">
           <path d="M2 6C5 2 8 2 11 5.5C14 9 17 9 22 4" stroke="#3da505" stroke-width="2" stroke-linecap="round"/>
         </svg>
-        Creative Technology &amp; Digital Growth Agency
+        <span>WEBSITE DEVELOPMENT · UI/UX DESIGN · AI AUTOMATION · DIGITAL EXPERIENCES</span>
       </div>
 
       <h1 class="hero-h">
-        We Build Digital<br/>
-        Experiences That
-        <span class="grn"><span id="heroTypeText">Grow Businesses.</span><span class="hero-type-cursor" aria-hidden="true"></span></span>
+        Building the<br/>
+        Future with
+        <span class="grn">Code, AI &amp; Crypto.</span>
       </h1>
 
       <p class="hero-p">
-        We help businesses grow through technology, creativity
-        and intelligent digital solutions — from websites and AI
-        automation to digital marketing and creative production.
+        We design and build modern websites, intuitive digital experiences
+        and intelligent AI solutions that help businesses establish and
+        grow their digital presence.
       </p>
 
       <div class="hero-btns">
-        <a href="#services" class="btn-green">
-          Explore Our Services
+        <a href="#work" class="btn-green">
+          Explore Our Work
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
         </a>
         <a href="#pricing" class="btn-outline" data-open-inquiry="General Project">
