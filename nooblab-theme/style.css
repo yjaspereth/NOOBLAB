@@ -10,3 +10,8 @@ Tested up to: 6.7
 Requires PHP: 8.0
 Text Domain: nooblab
 */
+
+.f-contact{ display:flex; align-items:center; gap:24px; flex-wrap:wrap; width:100%; padding-top:16px; border-top:1px solid rgba(255,255,255,.12); }
+.f-contact a{ font-size:13px; color:rgba(255,255,255,.75); text-decoration:none; }
+.f-contact a:hover{ color:#fff; }
+.f-contact b{ color:var(--green-l); font-weight:700; }

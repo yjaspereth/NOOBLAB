@@ -20,6 +20,10 @@
       Join the Lab
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
     </a>
+    <div class="f-contact">
+      <a href="https://wa.me/919006231417" target="_blank" rel="noopener"><b>Queries (WhatsApp):</b> +91 90062 31417</a>
+      <a href="tel:+917903261087"><b>Call now:</b> +91 79032 61087</a>
+    </div>
   </footer>
 
   <!-- ═══ PROJECT INQUIRY MODAL (Saves directly to WordPress Admin) ═══ -->
