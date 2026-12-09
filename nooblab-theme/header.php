@@ -35,6 +35,7 @@
       <li><a href="<?php echo esc_url( home_url( '/#work' ) ); ?>">Our Work</a></li>
       <li><a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="<?php echo ( is_home() || is_single() ) ? 'active' : ''; ?>">Insights</a></li>
       <li><a href="<?php echo esc_url( home_url( '/#about' ) ); ?>">About</a></li>
+      <li><a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>">Contact</a></li>
     </ul>
     <div class="nav-right">
       <button class="nav-search" aria-label="Search">

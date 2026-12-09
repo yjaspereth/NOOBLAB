@@ -15,3 +15,18 @@ Text Domain: nooblab
 .f-contact a{ font-size:13px; color:rgba(255,255,255,.75); text-decoration:none; }
 .f-contact a:hover{ color:#fff; }
 .f-contact b{ color:var(--green-l); font-weight:700; }
+
+/* ── Contact Section ── */
+.contact-sec{ margin:0 48px 24px; padding:56px 36px; background:var(--white); border:1px solid var(--border2); border-radius:var(--r3); text-align:center; }
+.contact-sec h2{ font-size:34px; font-weight:800; color:var(--text); margin:8px 0 10px; }
+.contact-sec h2 span{ color:var(--green); }
+.contact-sub{ color:var(--text3); font-size:15px; max-width:480px; margin:0 auto 32px; }
+.contact-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; max-width:900px; margin:0 auto; }
+.contact-card{ display:flex; flex-direction:column; align-items:center; gap:6px; padding:24px 16px; background:var(--bg); border:1px solid var(--border); border-radius:var(--r2); text-decoration:none; color:var(--text); transition:transform .2s, box-shadow .2s, border-color .2s; }
+.contact-card:hover{ transform:translateY(-3px); border-color:var(--green); box-shadow:0 10px 24px rgba(26,107,44,.12); }
+.contact-ico{ width:44px; height:44px; border-radius:50%; background:var(--green-l); color:var(--green); display:flex; align-items:center; justify-content:center; margin-bottom:6px; }
+.contact-lbl{ font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--text3); }
+.contact-val{ font-size:16px; font-weight:700; }
+.wa-float{ position:fixed; right:22px; bottom:22px; z-index:90; width:54px; height:54px; border-radius:50%; background:#25d366; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 22px rgba(0,0,0,.25); transition:transform .2s; }
+.wa-float:hover{ transform:scale(1.08); }
+@media (max-width:768px){ .contact-sec{ margin:0 20px 20px; padding:40px 20px; } .contact-grid{ grid-template-columns:1fr; } }
